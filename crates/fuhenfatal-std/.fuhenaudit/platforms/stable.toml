@@ -1,0 +1,559 @@
+[catalogue]
+language = "rust"
+digest = "fnv1a64-9aff20d5c27f14a1"
+date = "2026-12-06"
+tiers_schema = 2
+
+[[target]]
+name = "aarch64-apple-darwin"
+state = "verified"
+tier = "T2"
+command = "cargo check --target aarch64-apple-darwin"
+date = "2026-12-10"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "aarch64-apple-ios"
+state = "verified"
+tier = "T2"
+command = "cargo check --target aarch64-apple-ios"
+date = "2026-12-10"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "aarch64-apple-ios-sim"
+state = "verified"
+tier = "T2"
+command = "cargo check --target aarch64-apple-ios-sim"
+date = "2026-12-10"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "aarch64-linux-android"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenfatal-std --target aarch64-linux-android"
+date = "2026-12-10"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0 · 5 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "5/5"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "aarch64-pc-windows-msvc"
+state = "verified"
+tier = "T2"
+command = "cargo check --target aarch64-pc-windows-msvc"
+date = "2026-12-10"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "aarch64-unknown-freebsd"
+state = "verified"
+tier = "T2"
+command = "cargo check --target aarch64-unknown-freebsd"
+date = "2026-12-10"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "aarch64-unknown-linux-gnu"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenfatal-std --target aarch64-unknown-linux-gnu"
+date = "2026-12-10"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0 · 5 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "5/5"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "aarch64-unknown-linux-musl"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenfatal-std --target aarch64-unknown-linux-musl"
+date = "2026-12-10"
+runtime = "qemu-user"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0 · 5 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "5/5"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "armv7-linux-androideabi"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenfatal-std --target armv7-linux-androideabi"
+date = "2026-12-10"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0 · 5 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "5/5"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "armv7-unknown-linux-gnueabihf"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenfatal-std --target armv7-unknown-linux-gnueabihf"
+date = "2026-12-10"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0 · 5 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "5/5"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "i686-linux-android"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenfatal-std --target i686-linux-android"
+date = "2026-12-10"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0 · 5 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "5/5"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "i686-pc-windows-gnu"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenfatal-std --target i686-pc-windows-gnu"
+date = "2026-12-10"
+runtime = "wine"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0 · 5 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "5/5"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "i686-pc-windows-msvc"
+state = "verified"
+tier = "T1+"
+command = "cargo-xwin test -p fuhenfatal-std --target i686-pc-windows-msvc"
+date = "2026-12-10"
+runtime = "wine"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0 · 5 tests"
+driver = "cargo-xwin"
+harness = "cargo-test"
+cases = "5/5"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "i686-unknown-linux-gnu"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenfatal-std --target i686-unknown-linux-gnu"
+date = "2026-12-10"
+runtime = "native"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0 · 5 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "5"
+fidelity = "native"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "i686-unknown-linux-musl"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenfatal-std --target i686-unknown-linux-musl"
+date = "2026-12-10"
+runtime = "qemu-user"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0 · 5 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "5/5"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "loongarch64-unknown-linux-gnu"
+state = "verified"
+tier = "T2"
+command = "cargo check --target loongarch64-unknown-linux-gnu"
+date = "2026-12-10"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "loongarch64-unknown-linux-musl"
+state = "not-attempted"
+harness = "cargo-test"
+source = "repo"
+provenance = "declared"
+
+[[target]]
+name = "powerpc64le-unknown-linux-gnu"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenfatal-std --target powerpc64le-unknown-linux-gnu"
+date = "2026-12-10"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0 · 5 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "5/5"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "powerpc64le-unknown-linux-musl"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenfatal-std --target powerpc64le-unknown-linux-musl"
+date = "2026-12-10"
+runtime = "qemu-user"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0 · 5 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "5/5"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "riscv64gc-unknown-linux-gnu"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenfatal-std --target riscv64gc-unknown-linux-gnu"
+date = "2026-12-10"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0 · 5 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "5/5"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "riscv64gc-unknown-linux-musl"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenfatal-std --target riscv64gc-unknown-linux-musl"
+date = "2026-12-20"
+runtime = "qemu-user"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0 · 5 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "5/5"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "s390x-unknown-linux-gnu"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenfatal-std --target s390x-unknown-linux-gnu"
+date = "2026-12-10"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0 · 5 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "5/5"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "wasm32-wasip1"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenfatal-std --target wasm32-wasip1"
+date = "2026-12-10"
+runtime = "wasmtime"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0 · 3 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "3/5"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "wasm32-wasip2"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenfatal-std --target wasm32-wasip2"
+date = "2026-12-10"
+runtime = "wasmtime"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0 · 3 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "3/5"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-apple-darwin"
+state = "verified"
+tier = "T2"
+command = "cargo check --target x86_64-apple-darwin"
+date = "2026-12-10"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-apple-ios"
+state = "verified"
+tier = "T2"
+command = "cargo check --target x86_64-apple-ios"
+date = "2026-12-10"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-linux-android"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenfatal-std --target x86_64-linux-android"
+date = "2026-12-10"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0 · 5 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "5/5"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-pc-windows-gnu"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenfatal-std --target x86_64-pc-windows-gnu"
+date = "2026-12-10"
+runtime = "wine"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0 · 5 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "5/5"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-pc-windows-msvc"
+state = "verified"
+tier = "T1+"
+command = "cargo-xwin test -p fuhenfatal-std --target x86_64-pc-windows-msvc"
+date = "2026-12-10"
+runtime = "wine"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0 · 5 tests"
+driver = "cargo-xwin"
+harness = "cargo-test"
+cases = "5/5"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-unknown-freebsd"
+state = "verified"
+tier = "T2"
+command = "cargo check --target x86_64-unknown-freebsd"
+date = "2026-12-10"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-unknown-haiku"
+state = "not-attempted"
+harness = "cargo-test"
+source = "repo"
+provenance = "declared"
+
+[[target]]
+name = "x86_64-unknown-linux-gnu"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenfatal-std --target x86_64-unknown-linux-gnu"
+date = "2026-12-10"
+runtime = "native"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0 · 5 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "5"
+fidelity = "native"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-unknown-linux-musl"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenfatal-std --target x86_64-unknown-linux-musl"
+date = "2026-12-10"
+runtime = "qemu-user"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenfatal-std 0.1.0 · 5 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "5/5"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[requirement]]
+name = "wine"
+why = "the runtime that executes the Windows GNU test binary"
+target = "i686-pc-windows-gnu"
+
+[[requirement]]
+name = "cargo-xwin"
+why = "the driver that cross-links the MSVC target with the cached SDK"
+target = "i686-pc-windows-msvc"
+
+[[requirement]]
+name = "wine"
+why = "the runtime that executes the MSVC test binary"
+target = "i686-pc-windows-msvc"
+
+[[requirement]]
+name = "wasmtime"
+why = "the runtime that executes the WASI test binary"
+target = "wasm32-wasip1"
+
+[[requirement]]
+name = "wasmtime"
+why = "the runtime that executes the WASI test binary"
+target = "wasm32-wasip2"
+
+[[requirement]]
+name = "wine"
+why = "the runtime that executes the Windows GNU test binary"
+target = "x86_64-pc-windows-gnu"
+
+[[requirement]]
+name = "cargo-xwin"
+why = "the driver that cross-links the MSVC target with the cached SDK"
+target = "x86_64-pc-windows-msvc"
+
+[[requirement]]
+name = "wine"
+why = "the runtime that executes the MSVC test binary"
+target = "x86_64-pc-windows-msvc"

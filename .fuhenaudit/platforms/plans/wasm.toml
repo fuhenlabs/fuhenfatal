@@ -1,0 +1,30 @@
+# wasm32 without an operating system: the harness exports `_start` and would
+# need a runner that validates the count line plus the `unreachable` trap of the
+# bare-metal backend. No std, no WASI: emulation declared as the fidelity.
+#
+# No runner is declared for these two targets, and the reason is written rather
+# than papered over: a wasm runtime that boots this harness has not been
+# validated on this host. The rows stay T2 with that cause and `--tests` is never
+# run on them, exactly like the loongarch64-none and armv7-none rows of the
+# bare-metal plan. An earlier revision of this plan named
+# gateplan/baremetal/run-wasm.sh, a script this tree does not carry (it exists in
+# fuhenmemreg and fuhenalloc): a declared runner that is not there would fail the
+# first `--tests` sweep with "cannot read the runner", so the declaration is gone.
+
+[plan]
+program = "cargo"
+args = ["--test", "baremetal"]
+env = [
+  "RUSTUP_TOOLCHAIN=stable",
+  "CARGO_BUILD_JOBS=2",
+  "RAYON_NUM_THREADS=6",
+]
+timeout = 1800
+expect = "success"
+on_failure = "continue"
+required = false
+network = true
+requires = ["tool:cargo", "tool:wasmtime"]
+driver = "cargo"
+fidelity = "user-emulation"
+runtime = "wasmtime"

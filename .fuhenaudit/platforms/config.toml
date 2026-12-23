@@ -1,0 +1,101 @@
+# The platform suite of the fuhenfatal workspace.
+#
+# One plan per driver family; each target triple belongs to exactly one plan and
+# the default (`cargo`) claims every target no other plan names. The plans live
+# at the workspace level on purpose: the three crates inherit this suite instead
+# of carrying a host-only seed each (`platforms init` seeds one per crate when
+# nothing is declared, and that seed would shadow this one).
+#
+# Drivers are environment facts, so they stay in the plan `env`; nothing here
+# carries a machine path or a secret.
+
+[suite]
+schema = 1
+default = "cargo"
+
+[[plan]]
+name = "cargo"
+file = "plans/cargo.toml"
+targets = [
+  "x86_64-unknown-linux-gnu", "i686-unknown-linux-gnu",
+  "loongarch64-unknown-linux-gnu",
+  "x86_64-unknown-freebsd", "aarch64-unknown-freebsd",
+  "x86_64-apple-darwin", "aarch64-apple-darwin", "x86_64-apple-ios", "aarch64-apple-ios",
+  "aarch64-apple-ios-sim",
+  # The MSVC targets live in the cargo-xwin plan, not here: a target belongs to
+  # exactly one plan, and the xwin plan is the one that can link them with the
+  # SDK cached inside the workspace.
+  "aarch64-pc-windows-msvc",
+]
+enabled = true
+
+[[plan]]
+name = "baremetal"
+file = "plans/baremetal.toml"
+targets = [
+  "thumbv6m-none-eabi", "thumbv7m-none-eabi", "thumbv7em-none-eabihf",
+  "thumbv8m.main-none-eabihf", "thumbv8m.base-none-eabi",
+  "armv7a-none-eabi", "armv7r-none-eabi",
+  "aarch64-unknown-none", "aarch64-unknown-none-softfloat", "x86_64-unknown-none",
+  "riscv32im-unknown-none-elf", "riscv32imac-unknown-none-elf", "riscv32imc-unknown-none-elf",
+  "riscv32imafc-unknown-none-elf", "riscv64gc-unknown-none-elf", "riscv64imac-unknown-none-elf",
+  "loongarch64-unknown-none", "loongarch64-unknown-none-softfloat",
+]
+enabled = true
+
+[[plan]]
+name = "wasm"
+file = "plans/wasm.toml"
+targets = ["wasm32-unknown-unknown", "wasm32v1-none"]
+enabled = true
+
+[[plan]]
+name = "wasi"
+file = "plans/wasi.toml"
+targets = ["wasm32-wasip1", "wasm32-wasip2"]
+enabled = true
+
+[[plan]]
+name = "wine"
+file = "plans/wine.toml"
+targets = ["x86_64-pc-windows-gnu", "i686-pc-windows-gnu"]
+enabled = true
+
+# The Linux musl targets executed under qemu-user. They live in their own plan
+# because the link is Rust's own musl sysroot with rust-lld, and the runner is
+# qemu-user: the same user-emulation fidelity the cross rows declare, reached
+# without a container and without network.
+[[plan]]
+name = "qemu-user"
+file = "plans/qemu-user.toml"
+targets = [
+  "aarch64-unknown-linux-musl", "powerpc64le-unknown-linux-musl",
+  "riscv64gc-unknown-linux-musl",
+  "x86_64-unknown-linux-musl", "i686-unknown-linux-musl",
+]
+enabled = true
+
+# Linux cross and Android: the images the owner pulled on this host, run by
+# cross inside its container with the qemu of the image. The musl targets are
+# NOT here: they are measured under qemu-user without a container, which is the
+# same fidelity reached without network.
+[[plan]]
+name = "cross"
+file = "plans/cross.toml"
+targets = [
+  "aarch64-unknown-linux-gnu",
+  "armv7-unknown-linux-gnueabihf", "riscv64gc-unknown-linux-gnu",
+  "s390x-unknown-linux-gnu", "powerpc64le-unknown-linux-gnu",
+  "aarch64-linux-android", "x86_64-linux-android",
+  "armv7-linux-androideabi", "i686-linux-android",
+]
+enabled = true
+
+# Windows MSVC: cargo-xwin with the SDK cached in the workspace, and wine as
+# the runner of the produced artifacts.
+[[plan]]
+name = "cargo-xwin"
+file = "plans/cargo-xwin.toml"
+targets = ["x86_64-pc-windows-msvc", "i686-pc-windows-msvc"]
+enabled = true
+

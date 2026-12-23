@@ -1,0 +1,65 @@
+[package]
+name = "fuhenfatal"
+version = "0.1.1"
+edition.workspace = true
+license = "Apache-2.0"
+rust-version = "1.87"
+readme = "README.md"
+repository = "https://github.com/fuhenlabs/fuhenfatal"
+documentation = "https://docs.rs/fuhenfatal"
+description = "The shared abort API with explicitly selected backends: a hosted process stop or a per-architecture trap, never a fallback chain. Both backends implement the same allocation-free contract, so the choice is the consumer's and stays visible in the manifest."
+keywords = ["abort", "fatal", "no-std", "no-alloc", "embedded"]
+categories = ["no-std", "no-std::no-alloc", "embedded", "rust-patterns"]
+# The README links its local banner and badges under .fuhenaudit/readmes/assets;
+# Cargo skips dotted paths by default, so the include list names them explicitly.
+include = [
+  "src/**",
+  "tests/**",
+  "examples/**",
+  "FEATURES-CATALOG.md",
+  "LICENSE",
+  "PLATFORMS-RETIRED.md",
+  "PLATFORMS-TIERS.md",
+  "README.md",
+  "README.*.md",
+  "deny.toml",
+  "faudit-blocklist.toml",
+  "faudit.toml",
+  ".fuhenaudit/readmes/assets/**",
+]
+
+[features]
+# The shared contract is the minimum useful build and needs no feature. A
+# consumer with its own runtime uses abort_with::<ItsBackend>() directly; no
+# backend is selected on its behalf.
+default = []
+
+# Hosted stop through std::process::abort(). Environment requirement, not a
+# capability. excluye: baremetal
+std = ["dep:fuhenfatal-std"]
+
+# Stop through the trap instruction measured for the target. Environment
+# requirement, not an architecture selected by the consumer. excluye: std
+baremetal = ["dep:fuhenfatal-abort"]
+
+[dependencies]
+# The only source of the shared contract. The `contract` module re-exports the
+# core with a glob on purpose; no implementation is duplicated.
+fuhenfatal-core = { path = "../fuhenfatal-core", version = "0.1.1", default-features = false }
+fuhenfatal-std = { path = "../fuhenfatal-std", version = "0.1.1", default-features = false, optional = true }
+fuhenfatal-abort = { path = "../fuhenfatal-abort", version = "0.1.1", default-features = false, optional = true }
+
+# The bare-metal harness. `harness = false` because the target has no libtest
+# runner to host: the binary reports its own count in libtest's shape and the
+# runner declared in the sweep plan gates on it. On hosted targets the file
+# compiles to an inert stub, so the ordinary battery is unaffected.
+[[test]]
+name = "baremetal"
+path = "tests/baremetal.rs"
+harness = false
+
+[package.metadata.docs.rs]
+# The hosted combination is used to render the direct abort entry point. This
+# is a documentation environment, not the crate default; the impossible pair is
+# never enabled. FEATURES-CATALOG.md documents both environment requirements.
+features = ["std"]

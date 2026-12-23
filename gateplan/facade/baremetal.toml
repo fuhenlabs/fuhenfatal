@@ -1,0 +1,24 @@
+# Opt-in trap backend of the facade. The register row written with this plan
+# carries --features baremetal, which the feature matrix requires as evidence.
+[plan]
+program = "cargo"
+args = ["--features", "baremetal"]
+env = [
+  "RUSTUP_TOOLCHAIN=stable",
+  "CARGO_BUILD_JOBS=2",
+  "RAYON_NUM_THREADS=6",
+  "CC_i686_unknown_linux_gnu=gcc",
+  "CFLAGS_i686_unknown_linux_gnu=-m32",
+  "AR_i686_unknown_linux_gnu=ar",
+  "CARGO_TARGET_WASM32_WASIP1_RUNNER=wasmtime",
+  "CARGO_TARGET_WASM32_WASIP2_RUNNER=wasmtime",
+  "CARGO_TARGET_X86_64_PC_WINDOWS_GNU_RUNNER=wine",
+  "CARGO_TARGET_I686_PC_WINDOWS_GNU_RUNNER=wine",
+]
+timeout = 1800
+expect = "success"
+on_failure = "continue"
+required = false
+network = true
+requires = ["tool:cargo"]
+driver = "cargo"

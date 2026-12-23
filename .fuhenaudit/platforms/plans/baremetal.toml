@@ -1,0 +1,52 @@
+# Bare metal: the `baremetal` test target with `harness = false`, run under QEMU
+# through a runner that validates BOTH evidences — the harness's own
+# `test result: ok. N passed` line (a real count) and the platform trap the
+# emulator's exception log records. The runners and linker scripts live under
+# `gateplan/baremetal/` with versioned source; `x86_64-unknown-none` stays in
+# this plan for the compilation row only — a flat ELF has no boot route here, so
+# no runner is declared for it and `--tests` is never run on that target.
+#
+# thumbv8m.main (mps2-an505) and thumbv8m.base (mps2-an521) follow the measured
+# fuhenring scheme: QEMU does not reset a bare image from the vector table for
+# these boards, so the runner loads the ELF at 0x0 and sets PC/SP from its own
+# `_start`/`_stack_top` symbols through the GDB stub. The image is linked at
+# 0x0, the vector table is kept first, and the stack sits at the top of the
+# board's RAM (0x8000_0000); each board has its own linker script.
+#
+# loongarch64-none carries a linker for the compilation row and NO runner: the
+# console route of that machine is not validated on this host yet, so its row
+# stays T2 with the reason written in the register rather than a green nobody
+# measured. The same holds for armv7a-none-eabi and armv7r-none-eabi: they
+# compile here and their runtime is not among what this round measured, so no
+# runner is declared for them either and `--tests` is never run on those
+# targets.
+
+[plan]
+program = "cargo"
+args = ["--test", "baremetal"]
+env = [
+  "RUSTUP_TOOLCHAIN=stable",
+  "CARGO_BUILD_JOBS=2",
+  "RAYON_NUM_THREADS=6",
+  "CARGO_TARGET_THUMBV6M_NONE_EABI_RUNNER=../../gateplan/baremetal/run-baremetal.sh",
+  "CARGO_TARGET_THUMBV7M_NONE_EABI_RUNNER=../../gateplan/baremetal/run-baremetal.sh",
+  "CARGO_TARGET_THUMBV7EM_NONE_EABIHF_RUNNER=../../gateplan/baremetal/run-baremetal.sh",
+  "CARGO_TARGET_THUMBV8M_MAIN_NONE_EABIHF_RUNNER=../../gateplan/baremetal/run-baremetal.sh",
+  "CARGO_TARGET_THUMBV8M_BASE_NONE_EABI_RUNNER=../../gateplan/baremetal/run-baremetal.sh",
+  "CARGO_TARGET_AARCH64_UNKNOWN_NONE_RUNNER=../../gateplan/baremetal/run-baremetal.sh",
+  "CARGO_TARGET_AARCH64_UNKNOWN_NONE_SOFTFLOAT_RUNNER=../../gateplan/baremetal/run-baremetal.sh",
+  "CARGO_TARGET_RISCV32IM_UNKNOWN_NONE_ELF_RUNNER=../../gateplan/baremetal/run-baremetal.sh",
+  "CARGO_TARGET_RISCV32IMAC_UNKNOWN_NONE_ELF_RUNNER=../../gateplan/baremetal/run-baremetal.sh",
+  "CARGO_TARGET_RISCV32IMC_UNKNOWN_NONE_ELF_RUNNER=../../gateplan/baremetal/run-baremetal.sh",
+  "CARGO_TARGET_RISCV32IMAFC_UNKNOWN_NONE_ELF_RUNNER=../../gateplan/baremetal/run-baremetal.sh",
+  "CARGO_TARGET_RISCV64GC_UNKNOWN_NONE_ELF_RUNNER=../../gateplan/baremetal/run-baremetal.sh",
+  "CARGO_TARGET_RISCV64IMAC_UNKNOWN_NONE_ELF_RUNNER=../../gateplan/baremetal/run-baremetal.sh",
+]
+timeout = 1800
+expect = "success"
+on_failure = "continue"
+required = false
+network = true
+requires = ["tool:cargo", "runtime:exec:qemu-system-arm", "tool:qemu-system-arm"]
+driver = "cargo"
+fidelity = "system-emulation"

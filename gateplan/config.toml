@@ -1,0 +1,27 @@
+# The closure suite of fuhenfatal, as data.
+#
+# `fuhenaudit gate` resolves `gateplan/` by levels (crate → workspace → user) and,
+# without `--plan`, runs the chains this file enables. An `enabled` that is not
+# written is `false`: `daily` runs by default; the `release` measurement chain is
+# declared disabled and runs when the line names it with `--chain`.
+#
+# The steps are the commands this tree used to run by hand, in the same order:
+# the two `fuhenaudit` gates first (they read and never write), then format,
+# build, lint, test, docs and the two `cargo deny` halves.
+
+[suite]
+name = "fuhenfatal"
+fail_fast = true
+
+[[chain]]
+name = "daily"
+file = "chain/daily.toml"
+enabled = true
+
+# The measurement chain. It runs the sweeps in the order the evidence rule of
+# the register fixes (check before tests) and leaves every row the plan does
+# not declare a runner for where the check left it.
+[[chain]]
+name = "release"
+file = "chain/release.toml"
+enabled = false

@@ -1,0 +1,53 @@
+[package]
+name = "fuhenfatal-core"
+version = "0.1.1"
+edition.workspace = true
+license = "Apache-2.0"
+rust-version = "1.87"
+readme = "README.md"
+repository = "https://github.com/fuhenlabs/fuhenfatal"
+documentation = "https://docs.rs/fuhenfatal-core"
+description = "The allocation-free contract every abort backend implements: the abort-code map plus the trait a platform fills in. `no_std`, no allocator, no OS and no `unsafe` — the same code compiles for a hosted process or a bare-core target."
+keywords = ["abort", "no-std", "no-alloc", "embedded", "fatal"]
+categories = ["no-std", "no-std::no-alloc", "embedded", "rust-patterns"]
+# The README links its local banner and badges under .fuhenaudit/readmes/assets;
+# Cargo skips dotted paths by default, so the include list names them explicitly.
+include = [
+  "src/**",
+  "tests/**",
+  "examples/**",
+  "FEATURES-CATALOG.md",
+  "LICENSE",
+  "PLATFORMS-RETIRED.md",
+  "PLATFORMS-TIERS.md",
+  "README.md",
+  "README.*.md",
+  "deny.toml",
+  "faudit-blocklist.toml",
+  "faudit.toml",
+  ".fuhenaudit/readmes/assets/**",
+]
+
+[features]
+# Empty on purpose: this crate is a set of *seams* — the contract a
+# backend implements — so its `default` holds the contract and nothing else, and
+# it has no capability worth switching on. An empty `default` is the expected
+# shape here, not a gap; `std`/`alloc` are environment requirements and this
+# crate needs neither.
+default = []
+
+[dependencies]
+
+[package.metadata.docs.rs]
+# Capabilities and implementation selectors go here; this crate declares none.
+# The test/verification features never appear (there are none either).
+features = []
+
+# The bare-metal harness. `harness = false` because the target has no libtest
+# runner to host: the binary reports its own count in libtest's shape and the
+# runner declared in the sweep plan gates on it. On hosted targets the file
+# compiles to an inert stub, so the ordinary battery is unaffected.
+[[test]]
+name = "baremetal"
+path = "tests/baremetal.rs"
+harness = false

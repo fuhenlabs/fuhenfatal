@@ -1,0 +1,140 @@
+# Cargo target settings of the bare-metal and emulated targets. Derived from
+# the workspace platform plans so the registered commands run as written from
+# the crate root. Local paths resolve workspace-root-relative: Cargo resolves
+# `runner`, `linker` and `rustflags` against the directory holding this file.
+# The `/project/...` entries are the container path used by cross, where this
+# tree is mounted at `/project`; they are functional, not host paths.
+
+[target.aarch64-linux-android]
+runner = "/project/gateplan/cross/run-cross.sh"
+
+[target.aarch64-unknown-linux-gnu]
+runner = "/project/gateplan/cross/run-cross.sh"
+
+[target.aarch64-unknown-linux-musl]
+runner = "gateplan/qemu-user/run-musl.sh"
+linker = "rust-lld"
+rustflags = ["-C", "link-self-contained=yes"]
+
+[target.aarch64-unknown-none]
+runner = "gateplan/baremetal/run-baremetal.sh"
+rustflags = ["-C", "link-arg=-Tgateplan/baremetal/aarch64-virt.ld"]
+
+[target.aarch64-unknown-none-softfloat]
+runner = "gateplan/baremetal/run-baremetal.sh"
+rustflags = ["-C", "link-arg=-Tgateplan/baremetal/aarch64-virt.ld"]
+
+[target.armv7-linux-androideabi]
+runner = "/project/gateplan/cross/run-cross.sh"
+
+[target.armv7-unknown-linux-gnueabihf]
+runner = "/project/gateplan/cross/run-cross.sh"
+
+[target.armv7a-none-eabi]
+rustflags = ["-C", "link-arg=-Tgateplan/baremetal/arm-virt.ld"]
+
+[target.armv7r-none-eabi]
+rustflags = ["-C", "link-arg=-Tgateplan/baremetal/arm-virt.ld"]
+
+[target.i686-linux-android]
+runner = "/project/gateplan/cross/run-cross.sh"
+
+[target.i686-pc-windows-gnu]
+runner = "wine"
+
+[target.i686-pc-windows-msvc]
+runner = "wine"
+
+[target.i686-unknown-linux-musl]
+runner = "gateplan/qemu-user/run-musl.sh"
+linker = "rust-lld"
+rustflags = ["-C", "link-self-contained=yes"]
+
+[target.loongarch64-unknown-none]
+rustflags = ["-C", "link-arg=-Tgateplan/baremetal/loongarch64.ld"]
+
+[target.loongarch64-unknown-none-softfloat]
+rustflags = ["-C", "link-arg=-Tgateplan/baremetal/loongarch64.ld"]
+
+[target.powerpc64le-unknown-linux-gnu]
+runner = "/project/gateplan/cross/run-cross.sh"
+
+[target.powerpc64le-unknown-linux-musl]
+runner = "gateplan/qemu-user/run-musl.sh"
+linker = "rust-lld"
+rustflags = ["-C", "link-self-contained=yes"]
+
+[target.riscv32im-unknown-none-elf]
+runner = "gateplan/baremetal/run-baremetal.sh"
+rustflags = ["-C", "link-arg=-Tgateplan/baremetal/riscv-virt.ld"]
+
+[target.riscv32imac-unknown-none-elf]
+runner = "gateplan/baremetal/run-baremetal.sh"
+rustflags = ["-C", "link-arg=-Tgateplan/baremetal/riscv-virt.ld"]
+
+[target.riscv32imafc-unknown-none-elf]
+runner = "gateplan/baremetal/run-baremetal.sh"
+rustflags = ["-C", "link-arg=-Tgateplan/baremetal/riscv-virt.ld"]
+
+[target.riscv32imc-unknown-none-elf]
+runner = "gateplan/baremetal/run-baremetal.sh"
+rustflags = ["-C", "link-arg=-Tgateplan/baremetal/riscv-virt.ld"]
+
+[target.riscv64gc-unknown-linux-gnu]
+runner = "/project/gateplan/cross/run-cross.sh"
+
+[target.riscv64gc-unknown-linux-musl]
+runner = "gateplan/qemu-user/run-musl.sh"
+linker = "rust-lld"
+rustflags = ["-C", "target-feature=+crt-static", "-C", "link-self-contained=yes"]
+
+[target.riscv64gc-unknown-none-elf]
+runner = "gateplan/baremetal/run-baremetal.sh"
+rustflags = ["-C", "link-arg=-Tgateplan/baremetal/riscv-virt.ld"]
+
+[target.riscv64imac-unknown-none-elf]
+runner = "gateplan/baremetal/run-baremetal.sh"
+rustflags = ["-C", "link-arg=-Tgateplan/baremetal/riscv-virt.ld"]
+
+[target.s390x-unknown-linux-gnu]
+runner = "/project/gateplan/cross/run-cross.sh"
+
+[target.thumbv6m-none-eabi]
+runner = "gateplan/baremetal/run-baremetal.sh"
+rustflags = ["-C", "link-arg=-Tgateplan/baremetal/arm-mcu-microbit.ld", "--cfg", "board_microbit"]
+
+[target.thumbv7em-none-eabihf]
+runner = "gateplan/baremetal/run-baremetal.sh"
+rustflags = ["-C", "link-arg=-Tgateplan/baremetal/arm-mcu.ld", "--cfg", "board_mps2"]
+
+[target.thumbv7m-none-eabi]
+runner = "gateplan/baremetal/run-baremetal.sh"
+rustflags = ["-C", "link-arg=-Tgateplan/baremetal/arm-mcu.ld", "--cfg", "board_mps2"]
+
+[target.thumbv8m.base-none-eabi]
+runner = "gateplan/baremetal/run-baremetal.sh"
+rustflags = ["-C", "link-arg=-Tgateplan/baremetal/mps2-an521-m33.ld", "--cfg", "board_mps2"]
+
+[target.thumbv8m.main-none-eabihf]
+runner = "gateplan/baremetal/run-baremetal.sh"
+rustflags = ["-C", "link-arg=-Tgateplan/baremetal/mps2-an505-m33.ld", "--cfg", "board_mps2"]
+
+[target.wasm32-wasip1]
+runner = "wasmtime"
+
+[target.wasm32-wasip2]
+runner = "wasmtime"
+
+[target.x86_64-linux-android]
+runner = "/project/gateplan/cross/run-cross.sh"
+
+[target.x86_64-pc-windows-gnu]
+runner = "wine"
+
+[target.x86_64-pc-windows-msvc]
+runner = "wine"
+
+[target.x86_64-unknown-linux-musl]
+runner = "gateplan/qemu-user/run-musl.sh"
+linker = "rust-lld"
+rustflags = ["-C", "link-self-contained=yes"]

@@ -1,0 +1,36 @@
+# The Linux musl targets executed under qemu-user.
+#
+# This host has no target sysroot for these architectures, so the link uses
+# Rust's own musl sysroot (`link-self-contained`)
+# with `rust-lld`, which produces a static binary; qemu-user then runs it
+# without needing a loader. The fidelity is user-emulation, the same one the
+# cross rows declare, and the runner in `gateplan/qemu-user/` is the one that
+# executes the binary.
+
+[plan]
+program = "cargo"
+args = []
+env = [
+  "RUSTUP_TOOLCHAIN=stable",
+  "CARGO_BUILD_JOBS=2",
+  "RAYON_NUM_THREADS=6",
+  "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER=rust-lld",
+  "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_RUNNER=../../gateplan/qemu-user/run-musl.sh",
+  "CARGO_TARGET_POWERPC64LE_UNKNOWN_LINUX_MUSL_LINKER=rust-lld",
+  "CARGO_TARGET_POWERPC64LE_UNKNOWN_LINUX_MUSL_RUNNER=../../gateplan/qemu-user/run-musl.sh",
+  "CARGO_TARGET_RISCV64GC_UNKNOWN_LINUX_MUSL_LINKER=rust-lld",
+  "CARGO_TARGET_RISCV64GC_UNKNOWN_LINUX_MUSL_RUNNER=../../gateplan/qemu-user/run-musl.sh",
+  "CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER=rust-lld",
+  "CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_RUNNER=../../gateplan/qemu-user/run-musl.sh",
+  "CARGO_TARGET_I686_UNKNOWN_LINUX_MUSL_LINKER=rust-lld",
+  "CARGO_TARGET_I686_UNKNOWN_LINUX_MUSL_RUNNER=../../gateplan/qemu-user/run-musl.sh",
+]
+timeout = 1800
+expect = "success"
+on_failure = "continue"
+required = false
+network = true
+requires = ["tool:cargo", "runtime:exec:qemu-aarch64", "runtime:exec:qemu-ppc64le", "runtime:exec:qemu-riscv64", "tool:qemu-aarch64", "tool:qemu-ppc64le", "tool:qemu-riscv64"]
+driver = "cargo"
+fidelity = "user-emulation"
+runtime = "qemu-user"

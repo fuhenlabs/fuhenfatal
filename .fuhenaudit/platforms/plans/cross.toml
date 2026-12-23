@@ -1,0 +1,43 @@
+# Linux cross and Android: cross runs the target's tests inside its container,
+# with qemu supplied by the image. The plan carries the fidelity of that run.
+#
+# The runner is ours, not the image's. The image names one (/linux-runner <arch>)
+# that invokes its own qemu-user-static, and it is enough for a build - but a
+# test that re-executes itself as a child needs the emulator by name: inside the
+# container there is no binfmt registration (the host's binfmt_misc is root-owned
+# and this session is uid 1000), so qemu-user's guest execve fails with ENOEXEC
+# and the child died with status 127. gateplan/cross/run-cross.sh names the
+# emulator the image carries for the triple, exports it for the child and then
+# hands the binary to it. Without it, only the crates without a child process
+# test (-core, the facade) could reach T1+.
+#
+# The path is the container's, not the host's: the runner executes inside the
+# container, where cross mounts this tree at /project.
+
+[plan]
+network = true
+program = "cross"
+args = []
+env = [
+  "RUSTUP_TOOLCHAIN=stable",
+  "CARGO_BUILD_JOBS=2",
+  "RAYON_NUM_THREADS=6",
+  "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_RUNNER=/project/gateplan/cross/run-cross.sh",
+  "CARGO_TARGET_ARMV7_UNKNOWN_LINUX_GNUEABIHF_RUNNER=/project/gateplan/cross/run-cross.sh",
+  "CARGO_TARGET_RISCV64GC_UNKNOWN_LINUX_GNU_RUNNER=/project/gateplan/cross/run-cross.sh",
+  "CARGO_TARGET_S390X_UNKNOWN_LINUX_GNU_RUNNER=/project/gateplan/cross/run-cross.sh",
+  "CARGO_TARGET_POWERPC64LE_UNKNOWN_LINUX_GNU_RUNNER=/project/gateplan/cross/run-cross.sh",
+  "CARGO_TARGET_AARCH64_LINUX_ANDROID_RUNNER=/project/gateplan/cross/run-cross.sh",
+  "CARGO_TARGET_X86_64_LINUX_ANDROID_RUNNER=/project/gateplan/cross/run-cross.sh",
+  "CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_RUNNER=/project/gateplan/cross/run-cross.sh",
+  "CARGO_TARGET_I686_LINUX_ANDROID_RUNNER=/project/gateplan/cross/run-cross.sh",
+]
+timeout = 1800
+expect = "success"
+on_failure = "continue"
+wrapper = ["taskset", "-c", "0-5", "nice", "-n", "10"]
+log_dir = ".fuhenaudit/platforms/logs"
+driver = "cross"
+fidelity = "user-emulation"
+runtime = "qemu-user (cross image)"
+requires = ["tool:cross", "tool:taskset", "tool:nice"]

@@ -1,0 +1,23 @@
+# Windows GNU built with mingw and run under wine on this host. The native
+# limitation of Windows (`sweep` cannot launch processes there) does not reach
+# this row: the runtime is declared as wine.
+
+[plan]
+program = "cargo"
+args = []
+env = [
+  "RUSTUP_TOOLCHAIN=stable",
+  "CARGO_BUILD_JOBS=2",
+  "RAYON_NUM_THREADS=6",
+  "CARGO_TARGET_X86_64_PC_WINDOWS_GNU_RUNNER=wine",
+  "CARGO_TARGET_I686_PC_WINDOWS_GNU_RUNNER=wine",
+]
+timeout = 1800
+expect = "success"
+on_failure = "continue"
+required = false
+network = true
+requires = ["tool:cargo", "tool:wine"]
+driver = "cargo"
+fidelity = "user-emulation"
+runtime = "wine"

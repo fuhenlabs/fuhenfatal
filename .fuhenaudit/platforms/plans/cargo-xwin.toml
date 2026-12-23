@@ -1,0 +1,27 @@
+# Windows MSVC through cargo-xwin with the SDK already cached in the workspace.
+#
+# The cache path is an environment fact of this host: the default under the
+# user's cache directory is read-only, so XWIN_CACHE_DIR points at the workspace
+# copy (1.6 GB, populated). Wine runs the produced artifacts, so the native
+# Windows limitation does not reach this row.
+
+[plan]
+program = "cargo-xwin"
+args = []
+env = [
+  "RUSTUP_TOOLCHAIN=stable",
+  "CARGO_BUILD_JOBS=2",
+  "RAYON_NUM_THREADS=6",
+  "XWIN_CACHE_DIR=../../../.temporary/xwin-cache",
+  "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUNNER=wine",
+  "CARGO_TARGET_I686_PC_WINDOWS_MSVC_RUNNER=wine",
+]
+timeout = 1800
+expect = "success"
+on_failure = "continue"
+required = false
+network = true
+requires = ["tool:cargo-xwin", "tool:wine", "tool:cargo"]
+driver = "cargo-xwin"
+fidelity = "user-emulation"
+runtime = "wine"

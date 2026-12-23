@@ -1,0 +1,23 @@
+# WASI with std: the crate's own tests run under wasmtime through the target
+# runner. A test that spawns processes is gated off on this target by its own
+# `cfg`, so the count is the crate's portable suite.
+
+[plan]
+program = "cargo"
+args = []
+env = [
+  "RUSTUP_TOOLCHAIN=stable",
+  "CARGO_BUILD_JOBS=2",
+  "RAYON_NUM_THREADS=6",
+  "CARGO_TARGET_WASM32_WASIP1_RUNNER=wasmtime",
+  "CARGO_TARGET_WASM32_WASIP2_RUNNER=wasmtime",
+]
+timeout = 1800
+expect = "success"
+on_failure = "continue"
+required = false
+network = true
+requires = ["tool:cargo", "tool:wasmtime"]
+driver = "cargo"
+fidelity = "user-emulation"
+runtime = "wasmtime"

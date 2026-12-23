@@ -1,0 +1,48 @@
+# fuhenfatal workspace — the allocation-free abort primitive.
+# Isolated into its own workspace root from the start, following the
+# fuhennet/fuhenspec/fuhensync recipe: a standalone root so the crates keep
+# workspace inheritance (the edition below mirrors fuhenlabs-microkit's value;
+# every crate declares its own `version` and its own `license`). Its consumer is
+# fuhenalloc-c-abi, which points
+# here by path across the workspace boundary, exactly like fuhenexec ->
+# fuhensync.
+[workspace]
+resolver = "2"
+members = [
+    # Core: no_std, no alloc, no OS, no unsafe — the contract (the abort code
+    # map and the trait a platform backend implements). Its `default` is empty
+    # by design: it holds seams, not capabilities.
+    "crates/fuhenfatal-core",
+    # Std: the hosted half — `std::process::abort()` (SIGABRT, the conventional
+    # hosted abort; the trap instruction is for bare metal). Host-only by
+    # design: a no_std consumer takes `fuhenfatal-core` and this crate stays out
+    # of its graph.
+    "crates/fuhenfatal-std",
+    # Bare metal: the trap instruction, **one crate** for every architecture.
+    # Same contract, same API, no independent life ⇒ a compilation mode of one
+    # contract, not ten crates that differ by one line of assembly. Which
+    # instruction runs is the target's business, chosen by `cfg(target_arch)`
+    # inside the crate; each one was compiled for its target before being
+    # written down.
+    "crates/fuhenfatal-abort",
+    # Facade: the public entry point. The contract stays available with no
+    # features; a hosted or bare-metal backend is opted into explicitly.
+    "crates/fuhenfatal",
+]
+
+[workspace.package]
+edition = "2024"
+# No `license` here on purpose: each crate declares its own literal expression,
+# so the field is not an inherited default that a member might silently read —
+# `fuhenaudit license` resolves it from the crate root as well as from this root.
+# No `version` here on purpose: every crate declares its own — a version step
+# follows the API of the crate that takes it, not the workspace. A default here
+# would be a field no member reads.
+
+# Family release profile (mirror of the fuhennet/fuhenspec/fuhensync roots): fail
+# loudly on arithmetic overflow instead of wrapping silently in production.
+# Debug assertions are compiled out here, so no behaviour may live inside a
+# `debug_assert!` call.
+[profile.release]
+overflow-checks = true
+debug-assertions = false

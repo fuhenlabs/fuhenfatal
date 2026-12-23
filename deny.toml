@@ -1,0 +1,49 @@
+# fuhenfatal/deny.toml
+# cargo-deny licence policy for this workspace root (REASONIX.md,
+# [PROTOCOLO DE VERIFICACION COTIDIANA] and §10.3/§10.5). Only permissive
+# licences are admissible (§10.1); copyleft stays out by construction, so any
+# new copyleft dependency fails the check for the owner to review.
+#
+# The list is PRUNED TO THIS GRAPH: `fuhenfatal-core` and `fuhenfatal-std`
+# depend only on each other and on nothing external, so the only licence the
+# check encounters is the workspace's own, `Apache-2.0`. Carrying the rest of
+# the family list would be seven unused allowances — measured, see below.
+#
+# Re-derive it with (cargo-deny 0.20.2):
+#
+#   cargo deny --all-features list            # licences declared by the graph
+#   cargo deny --all-features check licenses  # expect rc=0 and zero warnings
+#
+# Measured on 2026-10-23: 0 external crates, 1 licence, rc=0, 0 warnings.
+# With `allow = []` the check fails on the members' own `Apache-2.0` (measured
+# 2026-09-18), which is why that single entry stays listed.
+#
+# For the record, the alternative was measured the same day: synchronising this
+# file with the full tree list (8 entries) keeps rc=0 but produces 7
+# `warning[license-not-encountered]`. The owner chose to keep the pruned list
+# and record the measurement instead, on 2026-10-23.
+#
+# Consequence, and this is the intent: the first external dependency this
+# workspace gains fails the check until its licence is listed here. That is the
+# signal §10.4 asks for — a licence nobody has measured is not an allowance, and
+# the owner decides before it enters.
+
+[licenses]
+allow = [
+    "Apache-2.0",
+]
+
+[bans]
+multiple-versions = "warn"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+
+# Advisories policy declared explicitly (D5, 2026-12-20): vulnerabilities are
+# always denied; yanked crates, unmaintained crates and unsoundness are
+# reported at the same level across every family.
+[advisories]
+yanked = "deny"
+unmaintained = "all"
+unsound = "all"

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="142" height="20" role="img" aria-label="features: 2 features">
+  <title>features: 2 features</title>
+  <rect width="142" height="20" rx="3" fill="#555"/>
+  <rect x="62" width="80" height="20" rx="3" fill="#007ec6"/>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <text x="31" y="14">features</text>
+    <text x="102" y="14">2 features</text>
+  </g>
+</svg>

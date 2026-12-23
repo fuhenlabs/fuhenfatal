@@ -1,0 +1,42 @@
+[package]
+name = "fuhenfatal-std"
+version = "0.1.1"
+edition.workspace = true
+license = "Apache-2.0"
+rust-version = "1.87"
+readme = "README.md"
+repository = "https://github.com/fuhenlabs/fuhenfatal"
+documentation = "https://docs.rs/fuhenfatal-std"
+description = "The hosted backend of the abort contract: stops the process with `std::process::abort()`. It implements the same `Abort` trait as the trap backend, so generic code over the contract switches backends without changing its calls; the `fuhenfatal` facade selects one with a feature."
+keywords = ["abort", "fatal", "hosted", "std", "process"]
+categories = ["os", "rust-patterns"]
+# The README links its local banner and badges under .fuhenaudit/readmes/assets;
+# Cargo skips dotted paths by default, so the include list names them explicitly.
+include = [
+  "src/**",
+  "tests/**",
+  "examples/**",
+  "FEATURES-CATALOG.md",
+  "LICENSE",
+  "PLATFORMS-RETIRED.md",
+  "PLATFORMS-TIERS.md",
+  "README.md",
+  "README.*.md",
+  "deny.toml",
+  "faudit-blocklist.toml",
+  "faudit.toml",
+  ".fuhenaudit/readmes/assets/**",
+]
+
+[features]
+default = []
+
+[dependencies]
+# The contract lives in the core; this crate only implements it. `-core` is a
+# legitimate direct dependency for an infrastructure crate, and the API it gets
+# is re-exported below so a consumer never imports the core.
+fuhenfatal-core = { path = "../fuhenfatal-core", version = "0.1.1", default-features = false }
+
+[package.metadata.docs.rs]
+# Capabilities and implementation selectors go here; this crate declares none.
+features = []

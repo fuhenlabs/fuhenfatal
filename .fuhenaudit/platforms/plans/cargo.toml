@@ -1,0 +1,24 @@
+# The default plan: every target a plain `cargo` drives on this host.
+#
+# The toolchain is named portably (`stable`), never by the host triple. The
+# 32-bit C linker is an environment fact of this machine, so it is declared
+# here and nowhere else; fuhenfatal has no C dependency.
+
+[plan]
+program = "cargo"
+args = []
+env = [
+  "RUSTUP_TOOLCHAIN=stable",
+  "CARGO_BUILD_JOBS=2",
+  "RAYON_NUM_THREADS=6",
+  "CC_i686_unknown_linux_gnu=gcc",
+  "CFLAGS_i686_unknown_linux_gnu=-m32",
+  "AR_i686_unknown_linux_gnu=ar",
+]
+timeout = 1800
+expect = "success"
+on_failure = "continue"
+required = false
+network = true
+requires = ["tool:cargo"]
+driver = "cargo"

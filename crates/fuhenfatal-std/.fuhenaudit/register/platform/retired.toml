@@ -1,0 +1,247 @@
+[[retired]]
+language = "rust"
+name = "aarch64-sel4"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "aarch64-sel4-microkit-minimal"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "aarch64-unknown-hermit"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "aarch64-unknown-none"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "aarch64-unknown-none-softfloat"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "armv7a-none-eabi"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "armv7a-sel4"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "armv7r-none-eabi"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "loongarch64-unknown-none"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "loongarch64-unknown-none-softfloat"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "riscv32im-unknown-none-elf"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "riscv32imac-sel4"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "riscv32imac-unknown-none-elf"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "riscv32imafc-sel4"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "riscv32imafc-unknown-none-elf"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "riscv32imc-unknown-none-elf"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "riscv64gc-sel4"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "riscv64gc-unknown-hermit"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "riscv64gc-unknown-none-elf"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "riscv64imac-sel4"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "riscv64imac-unknown-none-elf"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "thumbv6m-none-eabi"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "thumbv7em-none-eabihf"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "thumbv7m-none-eabi"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "thumbv8m.base-none-eabi"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "thumbv8m.main-none-eabihf"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "wasm32-unknown-unknown"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "wasm32v1-none"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "x86_64-sel4"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "x86_64-unknown-hermit"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"
+
+[[retired]]
+language = "rust"
+name = "x86_64-unknown-none"
+date = "2026-12-20"
+reason = "dropped from the declared list"
+state = "unsupported"
+provenance = "declared"

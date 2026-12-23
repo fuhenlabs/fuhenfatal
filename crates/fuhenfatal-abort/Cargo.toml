@@ -1,0 +1,57 @@
+[package]
+name = "fuhenfatal-abort"
+version = "0.1.1"
+edition.workspace = true
+license = "Apache-2.0"
+rust-version = "1.87"
+readme = "README.md"
+repository = "https://github.com/fuhenlabs/fuhenfatal"
+documentation = "https://docs.rs/fuhenfatal-abort"
+description = "The trap backend of the abort contract: stops a target with the instruction its architecture provides, selected by `cfg`, with no OS, no allocator and no fallible call. One implementation of the trait, nothing to configure."
+keywords = ["abort", "bare-metal", "trap", "no-std", "no-alloc"]
+categories = ["no-std", "no-std::no-alloc", "embedded", "rust-patterns"]
+# The README links its local banner and badges under .fuhenaudit/readmes/assets;
+# Cargo skips dotted paths by default, so the include list names them explicitly.
+include = [
+  "src/**",
+  "tests/**",
+  "examples/**",
+  "FEATURES-CATALOG.md",
+  "LICENSE",
+  "PLATFORMS-RETIRED.md",
+  "PLATFORMS-TIERS.md",
+  "README.md",
+  "README.*.md",
+  "deny.toml",
+  "faudit-blocklist.toml",
+  "faudit.toml",
+  ".fuhenaudit/readmes/assets/**",
+]
+
+[features]
+# Empty on purpose: the backend has no capability to switch on — the trap
+# is the whole crate, and which *instruction* it executes is the target's
+# business, not a feature of this crate (an architecture is not a compilation
+# mode a consumer chooses). `std` and `alloc` are environment requirements and
+# bare metal has neither.
+default = []
+
+[dependencies]
+# The contract lives in the core; this crate only implements it. `-core` is a
+# legitimate direct dependency for an infrastructure crate, and the API it gets
+# is re-exported below so a consumer never imports the core.
+fuhenfatal-core = { path = "../fuhenfatal-core", version = "0.1.1", default-features = false }
+
+[package.metadata.docs.rs]
+# Capabilities and implementation selectors go here; this crate declares none.
+features = []
+
+# The bare-metal harness. `harness = false` because the target has no libtest
+# runner to host: the binary reports its own count in libtest's shape, executes
+# the trap at the end, and the runner declared in the sweep plan gates on both
+# the count and the emulator's exception log. On hosted targets the file
+# compiles to an inert stub, so the ordinary battery is unaffected.
+[[test]]
+name = "baremetal"
+path = "tests/baremetal.rs"
+harness = false

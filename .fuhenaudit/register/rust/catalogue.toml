@@ -1,0 +1,13 @@
+[catalogue]
+language = "rust"
+date = "2026-12-06"
+
+[[target]]
+name = "i686-unknown-linux-musl"
+family = "linux"
+verification = "cargo build --target i686-unknown-linux-musl; runtime: qemu-i386 <binary> (static musl)"
+
+[[target]]
+name = "powerpc64le-unknown-linux-musl"
+family = "linux"
+verification = "cargo build --target powerpc64le-unknown-linux-musl; runtime: qemu-ppc64le <binary> (static musl)"

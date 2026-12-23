@@ -1,0 +1,449 @@
+# The measurement chain: every declared target, with check before tests so a
+# later check cannot demote a row earned by the tests. Bare-metal backends run
+# their own harness; the facade is measured separately with library-only checks
+# and feature-specific plans, because it has no additional harness of its own.
+
+[plan]
+name = "release"
+fail_fast = false
+allow_mutating = true
+# The cross steps need network: the cross image carries no Rust toolchain and
+# cross installs the target's one on first use (rustup, from static.rust-lang.org).
+# The host steps may fetch too, keeping `--locked` to pin the resolution; the
+# declaration is honest at the chain level.
+network = true
+
+[[step]]
+id = "sweep-cargo-check"
+command = ["fuhenaudit","platforms","sweep","--recursive","--plan","cargo","--record","--log-dir",".temporary/sweep-logs"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo","tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "sweep-baremetal-check-core"
+command = ["fuhenaudit","platforms","sweep","--root","crates/fuhenfatal-core","--plan","baremetal","--record","--log-dir",".temporary/sweep-logs"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo","tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "sweep-baremetal-check-abort"
+command = ["fuhenaudit","platforms","sweep","--root","crates/fuhenfatal-abort","--plan","baremetal","--record","--log-dir",".temporary/sweep-logs"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo","tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "sweep-wasm-check-core"
+command = ["fuhenaudit","platforms","sweep","--root","crates/fuhenfatal-core","--plan","wasm","--record","--log-dir",".temporary/sweep-logs"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo","tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "sweep-wasm-check-abort"
+command = ["fuhenaudit","platforms","sweep","--root","crates/fuhenfatal-abort","--plan","wasm","--record","--log-dir",".temporary/sweep-logs"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo","tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "facade-default-lib-check"
+command = ["fuhenaudit","platforms","sweep","--root","crates/fuhenfatal","--plan","gateplan/facade/default-lib.toml","--record","--targets","thumbv6m-none-eabi,thumbv7m-none-eabi,thumbv7em-none-eabihf,thumbv8m.main-none-eabihf,thumbv8m.base-none-eabi,armv7a-none-eabi,armv7r-none-eabi,aarch64-unknown-none,aarch64-unknown-none-softfloat,x86_64-unknown-none,riscv32im-unknown-none-elf,riscv32imac-unknown-none-elf,riscv32imc-unknown-none-elf,riscv32imafc-unknown-none-elf,riscv64gc-unknown-none-elf,riscv64imac-unknown-none-elf,loongarch64-unknown-none,loongarch64-unknown-none-softfloat,wasm32-unknown-unknown,wasm32v1-none","--log-dir",".temporary/sweep-logs"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo","tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "sweep-wasi-check"
+command = ["fuhenaudit","platforms","sweep","--recursive","--plan","wasi","--record","--log-dir",".temporary/sweep-logs"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo","tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "sweep-wine-check"
+command = ["fuhenaudit","platforms","sweep","--recursive","--plan","wine","--record","--log-dir",".temporary/sweep-logs"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo","tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "sweep-cross-check"
+command = ["fuhenaudit","platforms","sweep","--recursive","--plan","cross","--record","--log-dir",".temporary/sweep-logs"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 3600
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo","tool:fuhenaudit","tool:cross","tool:podman", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "sweep-cargo-tests-core"
+command = ["fuhenaudit","platforms","sweep","--root","crates/fuhenfatal-core","--plan","cargo","--tests","--record","--targets","x86_64-unknown-linux-gnu,i686-unknown-linux-gnu,x86_64-unknown-linux-musl,i686-unknown-linux-musl,riscv64gc-unknown-linux-musl","--log-dir",".temporary/sweep-logs"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo","tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "sweep-cargo-tests-abort"
+command = ["fuhenaudit","platforms","sweep","--root","crates/fuhenfatal-abort","--plan","cargo","--tests","--record","--targets","x86_64-unknown-linux-gnu,i686-unknown-linux-gnu,x86_64-unknown-linux-musl,i686-unknown-linux-musl","--log-dir",".temporary/sweep-logs"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo","tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "sweep-cargo-tests-std"
+command = ["fuhenaudit","platforms","sweep","--root","crates/fuhenfatal-std","--plan","cargo","--tests","--record","--targets","x86_64-unknown-linux-gnu,i686-unknown-linux-gnu,x86_64-unknown-linux-musl,i686-unknown-linux-musl","--log-dir",".temporary/sweep-logs"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo","tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "sweep-cargo-tests-facade"
+command = ["fuhenaudit","platforms","sweep","--root","crates/fuhenfatal","--plan","cargo","--tests","--record","--targets","x86_64-unknown-linux-gnu,i686-unknown-linux-gnu,x86_64-unknown-linux-musl,i686-unknown-linux-musl,riscv64gc-unknown-linux-musl","--log-dir",".temporary/sweep-logs"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo","tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "sweep-baremetal-tests-core"
+command = ["fuhenaudit","platforms","sweep","--root","crates/fuhenfatal-core","--plan","baremetal","--tests","--record","--targets","thumbv6m-none-eabi,thumbv7m-none-eabi,thumbv7em-none-eabihf,aarch64-unknown-none,aarch64-unknown-none-softfloat,riscv32im-unknown-none-elf,riscv32imac-unknown-none-elf,riscv32imc-unknown-none-elf,riscv32imafc-unknown-none-elf,riscv64gc-unknown-none-elf,riscv64imac-unknown-none-elf","--log-dir",".temporary/sweep-logs"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo","tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "sweep-baremetal-tests-abort"
+command = ["fuhenaudit","platforms","sweep","--root","crates/fuhenfatal-abort","--plan","baremetal","--tests","--record","--targets","thumbv6m-none-eabi,thumbv7m-none-eabi,thumbv7em-none-eabihf,aarch64-unknown-none,aarch64-unknown-none-softfloat,riscv32im-unknown-none-elf,riscv32imac-unknown-none-elf,riscv32imc-unknown-none-elf,riscv32imafc-unknown-none-elf,riscv64gc-unknown-none-elf,riscv64imac-unknown-none-elf","--log-dir",".temporary/sweep-logs"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo","tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "sweep-wasi-tests"
+command = ["fuhenaudit","platforms","sweep","--recursive","--plan","wasi","--tests","--record","--log-dir",".temporary/sweep-logs"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo","tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "sweep-wine-tests"
+command = ["fuhenaudit","platforms","sweep","--recursive","--plan","wine","--tests","--record","--log-dir",".temporary/sweep-logs"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo","tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "sweep-qemu-user-tests"
+command = ["fuhenaudit","platforms","sweep","--recursive","--plan","qemu-user","--tests","--record","--log-dir",".temporary/sweep-logs"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo","tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "sweep-xwin-tests"
+command = ["fuhenaudit","platforms","sweep","--recursive","--plan","cargo-xwin","--tests","--record","--log-dir",".temporary/sweep-logs"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo","tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","XWIN_CACHE_DIR=../.temporary/xwin-cache","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "sweep-cross-tests"
+command = ["fuhenaudit","platforms","sweep","--recursive","--plan","cross","--tests","--record","--log-dir",".temporary/sweep-logs"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 3600
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo","tool:fuhenaudit","tool:cross","tool:podman", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "facade-std-check"
+command = ["fuhenaudit","platforms","sweep","--root","crates/fuhenfatal","--plan","gateplan/facade/std.toml","--targets","x86_64-unknown-linux-gnu,i686-unknown-linux-gnu,x86_64-unknown-linux-musl,i686-unknown-linux-musl,aarch64-unknown-linux-gnu,aarch64-unknown-linux-musl,riscv64gc-unknown-linux-gnu,riscv64gc-unknown-linux-musl,s390x-unknown-linux-gnu,powerpc64le-unknown-linux-gnu,loongarch64-unknown-linux-gnu,armv7-unknown-linux-gnueabihf,x86_64-unknown-freebsd,aarch64-unknown-freebsd,x86_64-apple-darwin,aarch64-apple-darwin,x86_64-apple-ios,aarch64-apple-ios,aarch64-apple-ios-sim,aarch64-linux-android,x86_64-linux-android,armv7-linux-androideabi,i686-linux-android,aarch64-pc-windows-msvc,x86_64-pc-windows-msvc,i686-pc-windows-msvc,wasm32-wasip1,wasm32-wasip2,x86_64-pc-windows-gnu,i686-pc-windows-gnu","--log-dir",".temporary/sweep-logs"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo","tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "facade-baremetal-check"
+command = ["fuhenaudit","platforms","sweep","--root","crates/fuhenfatal","--plan","gateplan/facade/baremetal-check.toml","--targets","thumbv6m-none-eabi,thumbv7m-none-eabi,thumbv7em-none-eabihf,thumbv8m.main-none-eabihf,thumbv8m.base-none-eabi,armv7a-none-eabi,armv7r-none-eabi,aarch64-unknown-none,aarch64-unknown-none-softfloat,x86_64-unknown-none,riscv32im-unknown-none-elf,riscv32imac-unknown-none-elf,riscv32imc-unknown-none-elf,riscv32imafc-unknown-none-elf,riscv64gc-unknown-none-elf,riscv64imac-unknown-none-elf,loongarch64-unknown-none,loongarch64-unknown-none-softfloat,wasm32-unknown-unknown,wasm32v1-none","--log-dir",".temporary/sweep-logs"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo","tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "facade-baremetal-hosted-check"
+command = ["fuhenaudit","platforms","sweep","--root","crates/fuhenfatal","--plan","gateplan/facade/baremetal-check.toml","--targets","x86_64-unknown-linux-gnu,i686-unknown-linux-gnu,x86_64-unknown-linux-musl,i686-unknown-linux-musl,aarch64-unknown-linux-gnu,aarch64-unknown-linux-musl,riscv64gc-unknown-linux-gnu,riscv64gc-unknown-linux-musl,s390x-unknown-linux-gnu,powerpc64le-unknown-linux-gnu,loongarch64-unknown-linux-gnu,armv7-unknown-linux-gnueabihf,x86_64-unknown-freebsd,aarch64-unknown-freebsd,x86_64-apple-darwin,aarch64-apple-darwin,x86_64-apple-ios,aarch64-apple-ios,aarch64-apple-ios-sim,aarch64-linux-android,x86_64-linux-android,armv7-linux-androideabi,i686-linux-android,aarch64-pc-windows-msvc,x86_64-pc-windows-msvc,i686-pc-windows-msvc,wasm32-wasip1,wasm32-wasip2,x86_64-pc-windows-gnu,i686-pc-windows-gnu","--log-dir",".temporary/sweep-logs"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo","tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "facade-std-tests-extra"
+command = ["fuhenaudit","platforms","sweep","--root","crates/fuhenfatal","--plan","gateplan/facade/std.toml","--tests","--targets","x86_64-unknown-linux-musl,i686-unknown-linux-musl,wasm32-wasip1,wasm32-wasip2,x86_64-pc-windows-gnu,i686-pc-windows-gnu","--log-dir",".temporary/sweep-logs"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo","tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "facade-baremetal-tests"
+command = ["fuhenaudit","platforms","sweep","--root","crates/fuhenfatal","--plan","gateplan/facade/baremetal.toml","--tests","--record","--targets","x86_64-unknown-linux-gnu","--log-dir",".temporary/sweep-logs"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo","tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "facade-std-tests"
+command = ["fuhenaudit","platforms","sweep","--root","crates/fuhenfatal","--plan","gateplan/facade/std.toml","--tests","--record","--targets","i686-unknown-linux-gnu","--log-dir",".temporary/sweep-logs"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo","tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "facade-api-probe"
+command = ["gateplan/tools/check-facade-api.sh"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "platforms-generate-core"
+command = ["fuhenaudit","platforms","generate","--root","crates/fuhenfatal-core","--full"]
+kind = "audit"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "platforms-generate-std"
+command = ["fuhenaudit","platforms","generate","--root","crates/fuhenfatal-std","--full"]
+kind = "audit"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "platforms-generate-abort"
+command = ["fuhenaudit","platforms","generate","--root","crates/fuhenfatal-abort","--full"]
+kind = "audit"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
+[[step]]
+id = "platforms-generate-facade"
+command = ["fuhenaudit","platforms","generate","--root","crates/fuhenfatal","--full"]
+kind = "audit"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:taskset", "tool:nice"]
+wrapper = ["env","CARGO_BUILD_JOBS=2","RAYON_NUM_THREADS=6","taskset","-c","0-5","nice","-n","10"]
+
